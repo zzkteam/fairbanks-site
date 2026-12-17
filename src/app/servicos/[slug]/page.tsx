@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: PageProps<"/servicos/[slug
 
       <div className="bg-white">
         <div className="container-site grid gap-12 py-16 lg:grid-cols-12">
-          <div className="prose-fb max-w-none lg:col-span-8">
+          <div className="prose-fb min-w-0 max-w-none lg:col-span-8">
             <nav aria-label="Nesta página" className="not-prose rounded-2xl border border-line bg-ivory p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Nesta página</p>
               <ol className="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">

@@ -23,7 +23,7 @@ Para programar uma publicação, basta salvar o arquivo com a data desejada no c
 
 ## Três formas de publicar
 
-1. **PagesCMS (recomendado para o escritório).** Acesse https://app.pagescms.org, entre com o GitHub e abra o repositório `cab-pelads/fairbanks-site`. O arquivo `.pages.yml` já define o formulário "📝 Blog - Publicações" com todos os campos, descrições e validações. Ao salvar, o arquivo é commitado no Git e a hospedagem republica o site.
+1. **PagesCMS (recomendado para o escritório).** Acesse https://app.pagescms.org, entre com o GitHub e abra o repositório `zzkteam/fairbanks-site`. O arquivo `.pages.yml` já define o formulário "📝 Blog - Publicações" com todos os campos, descrições e validações. Ao salvar, o arquivo é commitado no Git e a hospedagem republica o site.
 2. **Editando o arquivo no GitHub.** Em `content/blog/`, clique em "Add file" e cole o modelo abaixo.
 3. **Localmente**, criando o arquivo e fazendo `git push`.
 

@@ -4,7 +4,7 @@
 # 📝 Blog - Artigos, notícias e aparições na mídia (uma pasta, três tipos)
 #
 # COMO PUBLICAR:
-# 1. Abra https://app.pagescms.org e conecte o repositório cab-pelads/fairbanks-site.
+# 1. Abra https://app.pagescms.org e conecte o repositório zzkteam/fairbanks-site.
 # 2. Em "📝 Blog - Publicações", clique em "Add entry".
 # 3. Escolha o Tipo (artigo, notícia ou na mídia), preencha título, resumo, data e texto.
 # 4. Salve. O arquivo vai para content/blog/ no Git e o site é republicado automaticamente pela hospedagem.

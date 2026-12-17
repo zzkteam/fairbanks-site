@@ -1,47 +1,11 @@
-import { BlogExplorer, type PostSummary } from "@/components/BlogExplorer";
+import { BlogView } from "@/components/blog/BlogView";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHeader } from "@/components/PageHeader";
-import { services } from "@/data/services";
-import { coverFor, formatDate, getAllPosts, postTypes, type Post, type PostType } from "@/lib/blog";
+import { getAllPosts, postTypes, type PostType } from "@/lib/blog";
 import { absoluteUrl, site } from "@/lib/site";
 import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema";
 
-function normalize(s: string) {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
-}
-
-function toSummary(p: Post): PostSummary {
-  const bodyText = p.body
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/[#*_>`|-]/g, " ")
-    .replace(/\s+/g, " ")
-    .slice(0, 6000);
-  const areaLabels = p.areas.map((a) => services.find((s) => s.slug === a)?.shortTitle ?? "");
-  return {
-    slug: p.slug,
-    type: p.type,
-    title: p.title,
-    description: p.description,
-    date: p.date,
-    dateLabel: formatDate(p.date),
-    cover: p.cover ?? coverFor(p.areas),
-    coverPosition: p.coverPosition,
-    areas: p.areas,
-    tags: p.tags,
-    outlet: p.outlet,
-    featured: p.featured,
-    readingMinutes: p.readingMinutes,
-    haystack: normalize([p.title, p.description, p.outlet ?? "", postTypes[p.type].label, ...p.tags, ...areaLabels, bodyText].join(" ")),
-  };
-}
-
 export function BlogListing({ type }: { type?: PostType }) {
   const all = getAllPosts();
-  const posts = all.map(toSummary);
   const path = type ? `/blog/${postTypes[type].slug}/` : "/blog/";
   const title = type ? postTypes[type].plural : "Blog";
   const description = type
@@ -50,9 +14,6 @@ export function BlogListing({ type }: { type?: PostType }) {
   const crumbs = type
     ? [{ name: "Início", path: "/" }, { name: "Blog", path: "/blog/" }, { name: postTypes[type].plural }]
     : [{ name: "Início", path: "/" }, { name: "Blog" }];
-  const usedAreas = new Set(all.flatMap((p) => p.areas));
-  const areas = services.filter((s) => usedAreas.has(s.slug)).map((s) => ({ value: s.slug, label: s.shortTitle }));
-  const types = (Object.keys(postTypes) as PostType[]).map((t) => ({ value: t, label: postTypes[t].plural }));
 
   return (
     <>
@@ -68,19 +29,7 @@ export function BlogListing({ type }: { type?: PostType }) {
           breadcrumbSchema(crumbs),
         )}
       />
-      <PageHeader
-        crumbs={crumbs}
-        eyebrow="Conteúdo"
-        title={type ? postTypes[type].plural : "Artigos, notícias e imprensa"}
-        lead={<p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">{description}</p>}
-      >
-      </PageHeader>
-
-      <section className="bg-ivory">
-        <div className="container-site py-12">
-          <BlogExplorer posts={posts} initialType={type} types={types} areas={areas} />
-        </div>
-      </section>
+      <BlogView variant="revista" type={type} />
     </>
   );
 }

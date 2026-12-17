@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PostCard } from "@/components/PostCard";
+import { Cover, Meta } from "@/components/blog/BlogView";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getAllPosts } from "@/lib/blog";
 
@@ -23,10 +23,15 @@ export function BlogPreview() {
             <ArrowRight className="size-4 text-gold-500" aria-hidden />
           </Link>
         </div>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
             <li key={p.slug}>
-              <PostCard post={p} />
+              <Link href={`/blog/${p.slug}/`} className="group block">
+                <Cover post={p} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
+                <span className="mt-5 block border-t border-plum-900/15 pt-4"><Meta post={p} /></span>
+                <span className="mt-3 block text-balance font-display text-xl leading-snug text-plum-900 group-hover:text-plum-700">{p.title}</span>
+                <span className="mt-2 block text-pretty leading-relaxed text-muted">{p.description}</span>
+              </Link>
             </li>
           ))}
         </ul>

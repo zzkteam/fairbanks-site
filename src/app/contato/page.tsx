@@ -40,7 +40,7 @@ export default function ContatoPage() {
       />
       <section className="bg-white">
         <div className="container-site grid gap-12 py-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <h2 className="font-display text-2xl font-bold text-plum-900">Canais de atendimento</h2>
             <address className="mt-8 space-y-5 not-italic">
               <a href={whatsappLink("Olá, gostaria de agendar uma consulta.")} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-4">
@@ -58,7 +58,7 @@ export default function ContatoPage() {
                 </span>
                 <span>
                   <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted">E-mail</span>
-                  <span className="block text-lg font-semibold text-plum-900 group-hover:underline">{site.contact.email}</span>
+                  <span className="block break-all text-lg font-semibold text-plum-900 group-hover:underline">{site.contact.email}</span>
                 </span>
               </a>
               <a href={site.founder.instagram} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-4">
@@ -101,7 +101,7 @@ export default function ContatoPage() {
               </p>
             </address>
           </div>
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="rounded-3xl border border-line bg-white p-6 sm:p-8">
               <h2 className="font-display text-2xl font-bold text-plum-900">Envie uma mensagem</h2>
               <p className="mt-2 text-sm text-muted">
