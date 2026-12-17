@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prévia (worker)
+/deploy/preview/dist
+/deploy/preview/.wrangler

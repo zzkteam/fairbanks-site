@@ -43,6 +43,12 @@ export const site = {
   foundingText: "Mais de 20 anos de advocacia em direito de família e sucessões",
 } as const;
 
+/** Prefixa caminhos de /public com o basePath (só muda algo na prévia em subpasta). */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export function withBase(path: string) {
+  return path.startsWith("/") && !path.startsWith("//") ? `${BASE_PATH}${path}` : path;
+}
+
 export function whatsappLink(message?: string) {
   const base = site.contact.whatsapp;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;

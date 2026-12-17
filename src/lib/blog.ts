@@ -10,6 +10,7 @@ import rehypeStringify from "rehype-stringify";
 import readingTime from "reading-time";
 import { services } from "@/data/services";
 import { areaImages } from "@/lib/areaImages";
+import { withBase } from "@/lib/site";
 
 export type PostType = "artigo" | "noticia" | "midia";
 
@@ -95,7 +96,10 @@ export function getAllPosts({ includeDrafts = false } = {}): Post[] {
         const { data, content } = matter(raw);
         const slug = String(data.slug ?? file.replace(/\.mdx?$/, ""));
         const type = isPostType(data.type) ? data.type : "artigo";
-        const html = String(processor.processSync(content));
+        const html = String(processor.processSync(content)).replace(
+          /(href|src)="(\/(?!\/)[^"]*)"/g,
+          (_m, attr: string, path: string) => `${attr}="${withBase(path)}"`,
+        );
         const stats = readingTime(content);
         const areas = toStringArray(data.areas).filter((a) => services.some((s) => s.slug === a));
         const faq = Array.isArray(data.faq)

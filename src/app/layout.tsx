@@ -6,7 +6,7 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, organizationSchema, personSchema, websiteSchema } from "@/lib/schema";
-import { SITE_URL, site } from "@/lib/site";
+import { SITE_URL, site, withBase } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -47,10 +47,10 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
     other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined,
   },
-  manifest: "/manifest.webmanifest",
+  manifest: withBase("/manifest.webmanifest"),
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png", sizes: "32x32" }, { url: "/icon-192.png", type: "image/png", sizes: "192x192" }],
-    apple: "/apple-icon.png",
+    icon: [{ url: withBase("/icon.png"), type: "image/png", sizes: "32x32" }, { url: withBase("/icon-192.png"), type: "image/png", sizes: "192x192" }],
+    apple: withBase("/apple-icon.png"),
   },
   formatDetection: { telephone: true, email: true, address: true },
 };

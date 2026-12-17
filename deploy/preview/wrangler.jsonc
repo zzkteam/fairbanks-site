@@ -1,0 +1,19 @@
+{
+  // Prévia protegida por senha em netulino.com/fairbanks-site (conta IDC BR, onde está a zona).
+  // Gerar com: pnpm preview:build   ·   Publicar com: pnpm preview:deploy
+  "name": "fairbanks-site-preview",
+  "account_id": "1783e2ca3a473ef8334a8b17df42878e",
+  "main": "worker.js",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "netulino.com/fairbanks-site*", "zone_name": "netulino.com" }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Obrigatório: sem isso os arquivos seriam entregues antes da checagem de senha.
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

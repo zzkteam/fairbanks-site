@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "preview:build": "rm -rf deploy/preview/dist && NEXT_PUBLIC_BASE_PATH=/fairbanks-site NEXT_PUBLIC_SITE_URL=https://netulino.com/fairbanks-site next build && mkdir -p deploy/preview/dist && cp -R out deploy/preview/dist/fairbanks-site",
+    "preview:deploy": "cd deploy/preview && npx wrangler@4 deploy"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
@@ -14,7 +16,7 @@
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.66.0",
-    "next": "16.4.4",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "reading-time": "^1.5.0",
@@ -32,7 +34,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.4",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
